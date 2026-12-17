@@ -72,7 +72,7 @@
       "src": "https://github.com/folke/todo-comments.nvim"
     },
     "xixuegui": {
-      "rev": "832974098b01a1080aaee1e7c5c080abb6c9ab45",
+      "rev": "5d6e883e94d24c3027d493b57f14a83735f225a9",
       "src": "https://github.com/haogwo/xixuegui",
       "version": "'main'"
     }

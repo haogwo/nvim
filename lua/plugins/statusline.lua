@@ -1,5 +1,5 @@
-local palette = require("xixuegui.palette")
-local filetype_icon_fg = palette.ansi[7]
+local lualine_colors = require("xixuegui.lualine")
+local filetype_icon_fg = lualine_colors.filetype_icon
 
 local function filetype_icon()
     local devicons = require("nvim-web-devicons")
@@ -8,29 +8,10 @@ local function filetype_icon()
     return icon or ""
 end
 
-local function mode_colors(accent)
-    return {
-        a = { fg = palette.background, bg = accent, gui = "bold" },
-        b = { fg = palette.foreground, bg = palette.cursor_background },
-        c = { fg = palette.foreground, bg = palette.background },
-    }
-end
-
 require("lualine").setup({
     options = {
         icons_enabled = true,
-        theme = {
-            normal = mode_colors(palette.ansi[5]),
-            insert = mode_colors(palette.ansi[3]),
-            visual = mode_colors(palette.ansi[6]),
-            replace = mode_colors(palette.ansi[2]),
-            command = mode_colors(palette.ansi[4]),
-            inactive = {
-                a = { fg = palette.ansi[9], bg = palette.cursor_background },
-                b = { fg = palette.ansi[9], bg = palette.cursor_background },
-                c = { fg = palette.ansi[9], bg = palette.background },
-            },
-        },
+        theme = "xixuegui",
         component_separators = { left = "", right = "" },
         section_separators = { left = "", right = "" },
         globalstatus = false,
@@ -47,9 +28,9 @@ require("lualine").setup({
             {
                 "diff",
                 diff_color = {
-                    added = { fg = palette.ansi[3] },
-                    modified = { fg = palette.ansi[4] },
-                    removed = { fg = palette.ansi[2] },
+                    added = { fg = lualine_colors.diff.added },
+                    modified = { fg = lualine_colors.diff.modified },
+                    removed = { fg = lualine_colors.diff.removed },
                 },
             },
             {

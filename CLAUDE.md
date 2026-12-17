@@ -23,7 +23,7 @@ HaoGuo 的个人 Neovim 配置，面向 Neovim 0.12+，纯 Lua。没有构建、
 - `lua/plugins/init.lua`：插件清单；`nvim-pack-lock.json` 由 `vim.pack` 自动维护并纳入版本控制，**不要手改**。
 - `lua/plugins/*.lua`：每个插件一个配置模块。
 - `lsp/<server>.lua`：Neovim 0.11+ 的 `vim.lsp.config` 约定，文件名即服务器名，启动时自动发现；返回传给 `vim.lsp.config` 的设置表。
-- 颜色一律来自 xixuegui 调色板 `xixuegui.palette`；主题用 `roles.lua` 将 Vim 语法、Tree-sitter 捕获和 LSP 语义 token 映射到共享语义角色，语言覆盖通过 `languages/init.lua` 注册。插件自定义高亮组必须在 `ColorScheme` autocmd 中重新应用。
+- 颜色一律来自 xixuegui 调色板 `xixuegui.palette`；lualine 使用主题仓库提供的 `theme = "xixuegui"`，diff 和文件类型图标颜色来自 `xixuegui.lualine`。主题用 `roles.lua` 将 Vim 语法、Tree-sitter 捕获和 LSP 语义 token 映射到共享语义角色，语言覆盖通过 `languages/init.lua` 注册。插件自定义高亮组必须在 `ColorScheme` autocmd 中重新应用。
 - `README.md` 是面向使用者的行为文档，功能改动应同步更新（现有提交都是这样做的）。
 
 ## 插件管理（vim.pack）
