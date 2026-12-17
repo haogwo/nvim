@@ -8,8 +8,8 @@
 - `lua/core/commands.lua`：自定义路径命令
 - `lua/core/autocmds.lua`：外部变更检测与光标位置恢复
 - `lua/plugins/init.lua`：通过 `vim.pack` 安装插件
-- `lua/plugins/theme.lua`：「玄同」主题
-- `lua/plugins/treesitter.lua`：Python、Go Tree-sitter 高亮及共用的文件大小阈值
+- `lua/plugins/theme.lua`：xixuegui（原名「玄同」）主题
+- `lua/plugins/treesitter.lua`：Python、Go、C、C++、Swift Tree-sitter 高亮及共用的文件大小阈值
 - `lua/plugins/rainbow.lua`：彩虹括号颜色与启用条件
 - `lua/plugins/hlchunk.lua`：代码块边框和块内行号
 - `lua/plugins/pairs.lua`：自动补全括号和引号
@@ -35,17 +35,17 @@ Neovim 自动选择可用的系统剪贴板提供器。
 `:CopyRelativePath` 复制相对路径。未命名缓冲区和非文件缓冲区不处理。
 
 顶部显示 buffer 和 tab；每个窗口的状态栏显示模式、Git 分支及改动、
-诊断、文件名、编码、换行格式、文件类型、进度和光标位置。状态栏使用「玄同」调色板。
+诊断、文件名、编码、换行格式、文件类型、进度和光标位置。状态栏使用 xixuegui 调色板。
 
 gitsigns 在行号旁用 `+`、`~` 和 `-` 显示 Git 新增、修改和删除；
-使用独立的绿、黄、红标记配色；Git 弹窗和差异预览的背景与玄同编辑区一致。
+使用独立的绿、黄、红标记配色；Git 弹窗和差异预览的背景与 xixuegui 编辑区一致。
 已暂存的改动也显示标记。超过 40000 行的文件不启用。可用 `:GitNextHunk` 和
 `:GitPrevHunk` 跳转改动，`:GitPreviewHunk` 预览，`:GitToggleStageHunk` 暂存或取消暂存，
 `:GitBlameLine` 查看当前行提交信息，`:GitDiffFile` 对比当前文件与 Git 暂存区。
 这些操作没有绑定快捷键。改动预览和逐行 blame 弹窗使用圆角边框，宽度不超过 100 列。
 
-彩虹括号使用 `rainbow-delimiters.nvim`，颜色来自「玄同」调色板；超过大小阈值的缓冲区不启用。
-Python 和 Go 的 Tree-sitter 解析器会自动安装；其他语言需要另行配置。
+彩虹括号使用 `rainbow-delimiters.nvim`，颜色来自 xixuegui 调色板；超过大小阈值的缓冲区不启用。
+Python、Go、C、C++ 和 Swift 的 Tree-sitter 解析器会自动安装；其他语言需要另行配置。
 
 `hlchunk.nvim` 显示代码块边框和块内行号，沿用 1 MiB 的 Tree-sitter 大小阈值。
 `todo-comments.nvim` 高亮 TODO、FIX、HACK 等注释；可用 `:TodoTelescope` 搜索项目注释。
@@ -58,7 +58,10 @@ Telescope 使用 `<leader>ff` 查找文件、`<leader>fg` 搜索内容、`<leade
 `<leader>fh` 查找帮助、`<leader>fe` 从当前文件目录开始浏览。文件浏览器和 fzf 排序扩展已启用。
 
 LSP 使用 Neovim 内置客户端。Mason 首次启动时安装 Python 的 pyrefly、
-Go 的 gopls、JSON 的 jsonls 和 Lua 的 lua-language-server；安装状态可通过 `:Mason` 查看。
+Go 的 gopls、JSON 的 jsonls 和 Lua 的 lua-language-server；
+安装状态可通过 `:Mason` 查看，安装完成后重新打开文件或重启 Neovim 即可启用。
+C/C++ 使用系统 PATH 中的 clangd（macOS 由 Xcode Command Line Tools 提供，
+Linux 需自行安装），不通过 Mason 管理。
 `blink.cmp` 在插入模式提供补全：`<C-Space>` 打开菜单，`<Tab>` / `<S-Tab>` 选择候选项
 或跳转片段占位符，`<CR>` / `<C-y>` 接受候选项，`<C-e>` 取消补全，
 `<C-b>` / `<C-f>` 滚动文档。`K` 查看悬浮信息，`gd` 跳转定义，`gr` 查看引用，
@@ -72,12 +75,20 @@ gopls 的安装需要本机有 Go 工具链，jsonls 需要 Node.js/npm，pyrefl
 Pyrefly 在没有项目配置文件时使用 `default` 类型检查模式；项目的 `pyrefly.toml` 或
 `pyproject.toml` 中的 `[tool.pyrefly]` 设置仍优先。Django 项目还需在项目环境中安装 `django-stubs`。
 
-「玄同」是[独立主题项目](https://github.com/haogwo/xuantong)，包含自己的配色入口、
-调色板、Python 高亮模块和验证脚本。当前配置通过 `vim.pack` 从 GitHub 安装。
+clangd 从项目根目录的 `compile_commands.json` 或 `compile_flags.txt` 读取编译参数；
+CMake 可用 `-DCMAKE_EXPORT_COMPILE_COMMANDS=ON` 生成，若文件位于 `build/` 下，
+可软链到项目根目录。两者都没有时按默认参数解析单个文件，跨文件和系统头文件的
+跳转可能不完整。macOS 上缺少系统头文件时，可用 `xcrun --show-sdk-path` 查询
+SDK 路径，把 `-isysroot` 和该路径按每行一个参数写入 `compile_flags.txt`。
+`:LspClangdSwitchSourceHeader` 可在源文件和头文件之间切换。
 
-Python 和 Go 使用 `nvim-treesitter` 提供的解析器和查询文件，并通过 Neovim 内置的
-Tree-sitter 高亮。首次安装解析器完成后，重新打开对应文件即可启用。
+xixuegui（原名「玄同」）是[独立主题项目](https://github.com/haogwo/xixuegui)，包含自己的配色入口、
+调色板、语义角色映射和验证脚本。当前配置通过 `vim.pack` 从 GitHub 安装。
+
+Python、Go、C、C++ 和 Swift 使用 `nvim-treesitter` 提供的解析器和查询文件，并通过 Neovim
+内置的 Tree-sitter 高亮。首次安装解析器完成后，重新打开对应文件即可启用。
 超过大小阈值的缓冲区保留传统语法高亮，不启动 Tree-sitter。
 统一阈值在 `lua/plugins/treesitter.lua` 中设置，当前为 1 MiB。
-主题为 Python 单独区分普通变量、参数、成员、函数和模块；其他语言沿用
-原来的 Vim 配色。插件自身的使用和验证方法见其 GitHub 仓库。
+主题通过共享语义角色统一映射 Vim 语法、Tree-sitter 捕获和 LSP 语义 token，
+区分普通变量、参数、成员、函数、类型、关键字、字符串和常量等；语言覆盖模块
+按需放在主题仓库的 `languages/` 中，当前没有单独的语言模块。插件自身的使用和验证方法见其 GitHub 仓库。

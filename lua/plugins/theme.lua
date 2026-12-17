@@ -1,1 +1,1 @@
-vim.cmd("colorscheme xuantong")
+vim.cmd("colorscheme xixuegui")

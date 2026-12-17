@@ -71,9 +71,9 @@
       "rev": "31e3c38ce9b29781e4422fc0322eb0a21f4e8668",
       "src": "https://github.com/folke/todo-comments.nvim"
     },
-    "xuantong": {
-      "rev": "ef9df028822fba5159c172c2067c5e57834e160c",
-      "src": "https://github.com/haogwo/xuantong",
+    "xixuegui": {
+      "rev": "832974098b01a1080aaee1e7c5c080abb6c9ab45",
+      "src": "https://github.com/haogwo/xixuegui",
       "version": "'main'"
     }
   }

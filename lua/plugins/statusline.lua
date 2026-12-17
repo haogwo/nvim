@@ -1,4 +1,4 @@
-local palette = require("xuantong.palette")
+local palette = require("xixuegui.palette")
 local filetype_icon_fg = palette.ansi[7]
 
 local function filetype_icon()

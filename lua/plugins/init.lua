@@ -14,7 +14,7 @@ vim.api.nvim_create_autocmd("PackChanged", {
 })
 
 vim.pack.add({
-  { src = "https://github.com/haogwo/xuantong", version = "main" },
+  { src = "https://github.com/haogwo/xixuegui", version = "main" },
   { src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
   { src = "https://github.com/HiPhish/rainbow-delimiters.nvim" },
   { src = "https://github.com/windwp/nvim-autopairs" },

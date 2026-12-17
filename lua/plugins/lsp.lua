@@ -1,5 +1,5 @@
 local severity = vim.diagnostic.severity
-local palette = require("xuantong.palette")
+local palette = require("xixuegui.palette")
 
 local underline_colors = {
   Error = palette.ansi[2],
@@ -56,3 +56,9 @@ require("mason-lspconfig").setup({
   ensure_installed = { "pyrefly", "gopls", "jsonls", "lua_ls" },
   automatic_enable = { "pyrefly", "gopls", "jsonls", "lua_ls" },
 })
+
+-- C/C++: use the system clangd (Apple clangd on macOS), which resolves the
+-- macOS SDK headers without compile_commands.json. Mason does not manage it.
+if vim.fn.executable("clangd") == 1 then
+  vim.lsp.enable("clangd")
+end

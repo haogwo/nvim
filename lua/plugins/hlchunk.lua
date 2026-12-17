@@ -1,5 +1,5 @@
 local treesitter = require("plugins.treesitter")
-local palette = require("xuantong.palette")
+local palette = require("xixuegui.palette")
 local chunk_helper = require("hlchunk.utils.chunkHelper")
 local Scope = require("hlchunk.utils.scope")
 local get_chunk_range = chunk_helper.get_chunk_range
@@ -26,7 +26,9 @@ require("hlchunk").setup({
         vertical_line = "│",
         left_top = "╭",
         left_bottom = "╰",
-        right_arrow = ">",
+        -- U+E0D8 is provided by Comic Mono Personal: a single-cell UI arrow
+        -- whose vertex sits on the same horizontal line as "─".
+        right_arrow = vim.fn.nr2char(0xE0D8),
     },
   },
   indent = {

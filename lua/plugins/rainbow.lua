@@ -1,4 +1,4 @@
-local palette = require("xuantong.palette")
+local palette = require("xixuegui.palette")
 local treesitter = require("plugins.treesitter")
 
 local colors = {
@@ -18,8 +18,8 @@ local function apply_colors()
 end
 
 vim.api.nvim_create_autocmd("ColorScheme", {
-    group = vim.api.nvim_create_augroup("xuantong_rainbow", { clear = true }),
-    pattern = "xuantong",
+    group = vim.api.nvim_create_augroup("xixuegui_rainbow", { clear = true }),
+    pattern = "xixuegui",
     callback = apply_colors,
 })
 apply_colors()

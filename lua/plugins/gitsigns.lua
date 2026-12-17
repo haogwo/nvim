@@ -1,5 +1,5 @@
 local api = vim.api
-local palette = require("xuantong.palette")
+local palette = require("xixuegui.palette")
 local git_colors = {
     foreground = palette.foreground,
     background = palette.background,
