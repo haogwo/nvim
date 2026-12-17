@@ -2,7 +2,7 @@ local M = {
     treesitter_max_bytes = 1024 * 1024,
 }
 
-local languages = { "python", "go" }
+local languages = { "python", "go", "c", "cpp", "swift" }
 
 -- Missing parsers are installed asynchronously; installed parsers are skipped.
 require("nvim-treesitter").install(languages)
